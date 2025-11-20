@@ -19,6 +19,7 @@ This is a customized fork of the original `epicstore_api` library with additiona
 - Added `get_catalog_offer()` method to retrieve catalog offer details with flexible sha256Hash support
 - Added `get_video_by_id()` method to retrieve video information and mediaRefId by video ID
 - Added `search_store_query()` method to search store products using persisted GraphQL query
+- Added `get_catalog_namespace()` method to retrieve catalog namespace information by sandbox ID
 - Implemented support for persisted GraphQL queries with hash caching mechanism
 - Added configurable hash endpoint for fetching GraphQL operation hashes
 - Enhanced performance with caching for sha256Hash values
@@ -254,6 +255,30 @@ results = api.search_store_query(
     sha256_hash=sha256_hash,
 )
 print(results)
+```
+
+The `sha256_hash` parameter allows you to provide the hash at call time. If not provided, the method will try to get it from cache or configured hash_endpoint. If hash_endpoint is not configured, you must provide the sha256_hash parameter explicitly.
+
+### New Feature: Get Catalog Namespace
+
+Get catalog namespace information by sandbox ID using the getCatalogNamespace persisted GraphQL query.
+
+```python
+from epicstore_api import EpicGamesStoreAPI
+
+# Initialize API
+api = EpicGamesStoreAPI(locale="zh-Hant")
+
+# Get catalog namespace
+# Option 1: Provide sha256Hash explicitly
+sandbox_id = "48178cccbb65479194ec3bda2ecc8784"
+sha256_hash = "a2d8bbd2309340d295d9ca7b3f98097e951bcde75d2aab988a827047c7343cc9"
+namespace = api.get_catalog_namespace(sandbox_id, sha256_hash=sha256_hash)
+print(namespace)
+
+# Option 2: Let the method get hash from cache/endpoint (if configured)
+namespace = api.get_catalog_namespace(sandbox_id)
+print(namespace)
 ```
 
 The `sha256_hash` parameter allows you to provide the hash at call time. If not provided, the method will try to get it from cache or configured hash_endpoint. If hash_endpoint is not configured, you must provide the sha256_hash parameter explicitly.

@@ -739,6 +739,45 @@ class EpicGamesStoreAPI:
             sha256_hash=sha256_hash,
         )
 
+    def get_catalog_namespace(
+        self,
+        sandbox_id: str,
+        sha256_hash: str | None = None,
+    ) -> dict:
+        """Get catalog namespace information by sandbox ID.
+        
+        This method uses the persisted GraphQL query format with the
+        'getCatalogNamespace' operation to retrieve namespace information
+        for a given sandbox ID.
+        
+        :param sandbox_id: The product sandbox ID (e.g., "48178cccbb65479194ec3bda2ecc8784")
+        :param sha256_hash: Optional sha256Hash value for the persisted query.
+                           If None, will try to get it from cache/endpoint.
+                           If hash_endpoint is not configured, this parameter is required.
+        :return: Catalog namespace data dictionary
+        :raises: EGSException if sha256_hash is not provided and hash_endpoint is not configured
+        
+        Example:
+            api = EpicGamesStoreAPI(locale="zh-Hant")
+            namespace = api.get_catalog_namespace(
+                sandbox_id="48178cccbb65479194ec3bda2ecc8784",
+                sha256_hash="a2d8bbd2309340d295d9ca7b3f98097e951bcde75d2aab988a827047c7343cc9"
+            )
+        """
+        variables = {
+            'sandboxId': sandbox_id,
+        }
+        
+        # If hash not provided, try to get from cache/endpoint
+        if sha256_hash is None:
+            sha256_hash = self._get_sha256_hash('getCatalogNamespace')
+        
+        return self._make_persisted_graphql_query(
+            operation_name='getCatalogNamespace',
+            variables=variables,
+            sha256_hash=sha256_hash,
+        )
+
     def search_store_query(
         self,
         category: str | None = None,

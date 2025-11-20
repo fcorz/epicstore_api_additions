@@ -3,7 +3,7 @@ from pathlib import Path
 import setuptools
 
 AUTHOR = 'fcorz'
-VERSION = '0.2.5'
+VERSION = '0.2.6'
 
 long_description = Path("README.md").read_text()
 
